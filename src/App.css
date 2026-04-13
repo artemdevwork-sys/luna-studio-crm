@@ -1,0 +1,398 @@
+.app-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 56px;
+}
+
+.topbar {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #dbe4ef;
+  border-radius: 8px;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding: 12px;
+}
+
+.topbar strong,
+.topbar span {
+  display: block;
+}
+
+.topbar strong {
+  color: #0f172a;
+  font-size: 18px;
+}
+
+.topbar span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.view-switcher {
+  background: #edf2f7;
+  border-radius: 8px;
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+}
+
+.view-switcher button {
+  background: transparent;
+  border-color: transparent;
+  color: #334155;
+}
+
+.view-switcher button.active {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.booking-hero {
+  background:
+    linear-gradient(120deg, rgba(15, 23, 42, 0.86), rgba(13, 148, 136, 0.7)),
+    url('./assets/hero.png') center/cover;
+  border-radius: 8px;
+  color: #ffffff;
+  display: grid;
+  gap: 28px;
+  grid-template-columns: 1fr 410px;
+  min-height: 680px;
+  padding: 42px;
+}
+
+.booking-hero > div {
+  align-self: center;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+}
+
+.booking-hero h1,
+.dashboard-header h1 {
+  font-size: 58px;
+  line-height: 1;
+  margin: 0 0 18px;
+  max-width: 760px;
+}
+
+.booking-hero p,
+.dashboard-header p {
+  font-size: 19px;
+  margin: 0;
+  max-width: 650px;
+}
+
+.trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.trust-row span {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  font-weight: 800;
+  padding: 8px 12px;
+}
+
+.booking-form {
+  align-self: center;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 8px;
+  color: #0f172a;
+  display: grid;
+  gap: 13px;
+  padding: 24px;
+}
+
+.booking-form h2 {
+  font-size: 28px;
+  margin: 0;
+}
+
+.booking-form .eyebrow {
+  color: #0f766e;
+}
+
+.dashboard-header {
+  align-items: end;
+  background: #ffffff;
+  border: 1px solid #dbe4ef;
+  border-radius: 8px;
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  padding: 28px;
+}
+
+.dashboard-header h1 {
+  color: #0f172a;
+}
+
+.dashboard-header p {
+  color: #475569;
+}
+
+.dashboard-header .eyebrow {
+  color: #0f766e;
+}
+
+.stats-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 18px 0;
+}
+
+.stats-grid article,
+.workspace {
+  background: #ffffff;
+  border: 1px solid #dbe4ef;
+  border-radius: 8px;
+}
+
+.stats-grid article {
+  padding: 20px;
+}
+
+.stats-grid span {
+  color: #475569;
+  display: block;
+  font-size: 14px;
+  font-weight: 900;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.stats-grid strong {
+  color: #0f172a;
+  display: block;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.workspace {
+  padding: 22px;
+}
+
+label {
+  color: #0f172a;
+  display: grid;
+  font-size: 14px;
+  font-weight: 900;
+  gap: 8px;
+}
+
+input,
+select,
+button {
+  border-radius: 8px;
+  font: inherit;
+}
+
+input,
+select {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  min-width: 0;
+  padding: 12px;
+}
+
+button {
+  background: #0f172a;
+  border: 1px solid #0f172a;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 900;
+  padding: 12px 16px;
+}
+
+button:hover {
+  background: #0f766e;
+  border-color: #0f766e;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(20, 184, 166, 0.28);
+  outline-offset: 2px;
+}
+
+.toolbar {
+  align-items: end;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr auto;
+  margin-bottom: 16px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.filters button {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+.filters button.active {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
+.lead-list {
+  display: grid;
+  gap: 12px;
+}
+
+.empty-state {
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  color: #64748b;
+  margin: 0;
+  padding: 28px;
+  text-align: center;
+}
+
+.lead-card {
+  align-items: start;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr auto;
+  padding: 18px;
+}
+
+.lead-topline {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.lead-topline > span:last-child {
+  color: #172554;
+  font-weight: 900;
+}
+
+.status-pill {
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 900;
+  padding: 5px 10px;
+}
+
+.status-pill.new {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-pill.confirmed {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-pill.completed {
+  background: #dcfce7;
+  color: #047857;
+}
+
+.lead-card h3 {
+  color: #0f172a;
+  font-size: 22px;
+  margin: 0;
+}
+
+.lead-card p {
+  color: #475569;
+  margin: 6px 0 0;
+}
+
+.meta {
+  font-weight: 700;
+}
+
+.notes {
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.lead-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.lead-actions button {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #be123c;
+}
+
+.lead-actions button:hover {
+  background: #ffe4e6;
+}
+
+@media (max-width: 900px) {
+  .topbar,
+  .dashboard-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .booking-hero,
+  .stats-grid,
+  .toolbar,
+  .lead-card {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-hero {
+    min-height: auto;
+    padding: 24px;
+  }
+
+  .booking-hero h1,
+  .dashboard-header h1 {
+    font-size: 38px;
+  }
+
+  .view-switcher,
+  .lead-actions {
+    flex-direction: column;
+  }
+
+  .view-switcher button,
+  .filters button,
+  .dashboard-header button,
+  .lead-actions button,
+  .lead-actions select {
+    width: 100%;
+  }
+
+  .filters {
+    justify-content: stretch;
+  }
+}

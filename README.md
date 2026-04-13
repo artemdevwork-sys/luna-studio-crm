@@ -9,6 +9,7 @@ Small service businesses often lose requests in messages, notebooks or spreadshe
 ## Features
 
 - Client-facing booking page
+- Portfolio case study section
 - Add client leads from a form
 - Store phone, service, appointment date, budget and notes
 - Search by name, phone, service or notes
@@ -54,6 +55,7 @@ Possible client niches:
 ## What this demonstrates
 
 - Landing page structure
+- Business problem framing
 - Lead generation form
 - CRM dashboard
 - Traffic source tracking

@@ -363,6 +363,59 @@ function App() {
               <button type="submit">Send booking request</button>
             </form>
           </div>
+
+          <section className="case-study" aria-label="Project case study">
+            <div className="case-study-intro">
+              <p className="eyebrow">Case study</p>
+              <h2>From social media messages to a clear booking pipeline</h2>
+              <p>
+                This demo is built for small service businesses that receive
+                requests from Instagram, Google Ads, referrals and their website
+                but need one place to track every client.
+              </p>
+            </div>
+
+            <div className="case-grid">
+              <article>
+                <span>Problem</span>
+                <h3>Leads get lost</h3>
+                <p>
+                  Client requests arrive in different chats, staff forgets
+                  follow-ups and owners cannot see which channel brings revenue.
+                </p>
+              </article>
+              <article>
+                <span>Solution</span>
+                <h3>Booking form + CRM</h3>
+                <p>
+                  A public request form sends every lead into a dashboard with
+                  status, service value, appointment date and traffic source.
+                </p>
+              </article>
+              <article>
+                <span>Value</span>
+                <h3>Faster replies</h3>
+                <p>
+                  The business can confirm bookings faster, measure pipeline
+                  value and focus on the channels that bring paying clients.
+                </p>
+              </article>
+            </div>
+
+            <div className="offer-strip">
+              <div>
+                <h2>Custom version for a real studio</h2>
+                <p>
+                  Branding, services, pricing, booking fields, traffic sources,
+                  Telegram notifications and database storage can be adapted for
+                  a specific business.
+                </p>
+              </div>
+              <button onClick={() => setActiveView('dashboard')} type="button">
+                View CRM demo
+              </button>
+            </div>
+          </section>
         </section>
       ) : (
         <section className="dashboard-view">

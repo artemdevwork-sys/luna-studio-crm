@@ -67,6 +67,79 @@
   align-self: center;
 }
 
+.case-study {
+  margin-top: 18px;
+}
+
+.case-study-intro,
+.offer-strip {
+  background: #ffffff;
+  border: 1px solid #dbe4ef;
+  border-radius: 8px;
+  padding: 28px;
+}
+
+.case-study-intro .eyebrow {
+  color: #0f766e;
+}
+
+.case-study-intro h2,
+.offer-strip h2 {
+  color: #0f172a;
+  font-size: 34px;
+  line-height: 1.1;
+  margin: 0 0 12px;
+}
+
+.case-study-intro p,
+.offer-strip p {
+  color: #475569;
+  font-size: 18px;
+  margin: 0;
+  max-width: 760px;
+}
+
+.case-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 14px 0;
+}
+
+.case-grid article {
+  background: #ffffff;
+  border: 1px solid #dbe4ef;
+  border-radius: 8px;
+  padding: 22px;
+}
+
+.case-grid span {
+  color: #0f766e;
+  display: block;
+  font-size: 13px;
+  font-weight: 900;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.case-grid h3 {
+  color: #0f172a;
+  font-size: 22px;
+  margin: 0 0 10px;
+}
+
+.case-grid p {
+  color: #475569;
+  margin: 0;
+}
+
+.offer-strip {
+  align-items: center;
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+}
+
 .eyebrow {
   font-size: 13px;
   font-weight: 900;
@@ -357,12 +430,14 @@ select:focus-visible {
 
 @media (max-width: 900px) {
   .topbar,
-  .dashboard-header {
+  .dashboard-header,
+  .offer-strip {
     align-items: stretch;
     flex-direction: column;
   }
 
   .booking-hero,
+  .case-grid,
   .stats-grid,
   .toolbar,
   .lead-card {
@@ -387,6 +462,7 @@ select:focus-visible {
   .view-switcher button,
   .filters button,
   .dashboard-header button,
+  .offer-strip button,
   .lead-actions button,
   .lead-actions select {
     width: 100%;

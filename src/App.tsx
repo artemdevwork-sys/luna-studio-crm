@@ -1,9 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
+import {
+  demoLeads,
+  leadSources,
+  services,
+  templateConfig,
+} from './config'
+import type { LeadSource, LeadStatus } from './config'
 import './App.css'
 
-type LeadStatus = 'new' | 'confirmed' | 'completed'
-type LeadSource = 'Website' | 'Instagram' | 'Google Ads' | 'TikTok' | 'Referral'
 type View = 'booking' | 'dashboard'
 
 type Lead = {
@@ -35,57 +40,11 @@ const statusFilters: { value: StatusFilter; label: string }[] = [
   { value: 'completed', label: 'Completed' },
 ]
 
-const leadSources: LeadSource[] = [
-  'Website',
-  'Instagram',
-  'Google Ads',
-  'TikTok',
-  'Referral',
-]
+const servicePrices = Object.fromEntries(
+  services.map((service) => [service.name, service.price]),
+)
 
-const demoLeads: Lead[] = [
-  {
-    id: 'demo-1',
-    clientName: 'Sofia Keller',
-    phone: '+49 151 2345 6781',
-    service: 'Hair color refresh',
-    appointmentDate: '2026-04-16',
-    budget: 120,
-    status: 'confirmed',
-    source: 'Instagram',
-    notes: 'Prefers morning appointments.',
-  },
-  {
-    id: 'demo-2',
-    clientName: 'Emma Novak',
-    phone: '+420 777 555 123',
-    service: 'Brow styling',
-    appointmentDate: '2026-04-18',
-    budget: 45,
-    status: 'new',
-    source: 'Google Ads',
-    notes: 'Asked for first available slot.',
-  },
-  {
-    id: 'demo-3',
-    clientName: 'Marta Rossi',
-    phone: '+39 347 123 4567',
-    service: 'Bridal makeup trial',
-    appointmentDate: '2026-04-21',
-    budget: 180,
-    status: 'completed',
-    source: 'Referral',
-    notes: 'Send follow-up offer for wedding day.',
-  },
-]
-
-const servicePrices: Record<string, number> = {
-  'Hair color refresh': 120,
-  'Brow styling': 45,
-  'Bridal makeup trial': 180,
-  'Skin glow facial': 95,
-  'Signature manicure': 55,
-}
+const defaultService = services[0]
 
 function normalizeLead(lead: Lead): Lead {
   return {
@@ -154,9 +113,9 @@ function App() {
   const [formData, setFormData] = useState({
     clientName: '',
     phone: '',
-    service: 'Skin glow facial',
+    service: defaultService.name,
     appointmentDate: '',
-    budget: '95',
+    budget: String(defaultService.price),
     source: 'Website' as LeadSource,
     notes: '',
   })
@@ -238,9 +197,9 @@ function App() {
     setFormData({
       clientName: '',
       phone: '',
-      service: 'Skin glow facial',
+      service: defaultService.name,
       appointmentDate: '',
-      budget: '95',
+      budget: String(defaultService.price),
       source: 'Website',
       notes: '',
     })
@@ -265,8 +224,8 @@ function App() {
     <main className="app-shell">
       <nav className="topbar" aria-label="Demo navigation">
         <div>
-          <strong>Luna Studio</strong>
-          <span>booking funnel + CRM</span>
+          <strong>{templateConfig.businessName}</strong>
+          <span>{templateConfig.navigationLabel}</span>
         </div>
         <div className="view-switcher">
           <button
@@ -290,21 +249,18 @@ function App() {
         <section className="booking-view">
           <div className="booking-hero">
             <div>
-              <p className="eyebrow">Berlin beauty studio</p>
-              <h1>Book a glow-up without back-and-forth messages</h1>
-              <p>
-                Choose a service, leave your details and the studio team will
-                confirm your appointment.
-              </p>
+              <p className="eyebrow">{templateConfig.locationLabel}</p>
+              <h1>{templateConfig.heroTitle}</h1>
+              <p>{templateConfig.heroText}</p>
               <div className="trust-row">
-                <span>4.9 rating</span>
-                <span>Same-day replies</span>
-                <span>GDPR-ready form</span>
+                {templateConfig.trustBadges.map((badge) => (
+                  <span key={badge}>{badge}</span>
+                ))}
               </div>
             </div>
             <form className="booking-form" onSubmit={handleAddLead}>
-              <p className="eyebrow">Request appointment</p>
-              <h2>Tell us what you need</h2>
+              <p className="eyebrow">{templateConfig.formEyebrow}</p>
+              <h2>{templateConfig.formTitle}</h2>
               <label>
                 Name
                 <input
@@ -333,9 +289,9 @@ function App() {
                     updateFormField('service', event.target.value)
                   }
                 >
-                  {Object.keys(servicePrices).map((service) => (
-                    <option key={service} value={service}>
-                      {service}
+                  {services.map((service) => (
+                    <option key={service.name} value={service.name}>
+                      {service.name}
                     </option>
                   ))}
                 </select>
@@ -367,12 +323,8 @@ function App() {
           <section className="case-study" aria-label="Project case study">
             <div className="case-study-intro">
               <p className="eyebrow">Case study</p>
-              <h2>From social media messages to a clear booking pipeline</h2>
-              <p>
-                This demo is built for small service businesses that receive
-                requests from Instagram, Google Ads, referrals and their website
-                but need one place to track every client.
-              </p>
+              <h2>{templateConfig.caseStudyTitle}</h2>
+              <p>{templateConfig.caseStudyText}</p>
             </div>
 
             <div className="case-grid">
@@ -404,12 +356,8 @@ function App() {
 
             <div className="offer-strip">
               <div>
-                <h2>Custom version for a real studio</h2>
-                <p>
-                  Branding, services, pricing, booking fields, traffic sources,
-                  Telegram notifications and database storage can be adapted for
-                  a specific business.
-                </p>
+                <h2>{templateConfig.customOfferTitle}</h2>
+                <p>{templateConfig.customOfferText}</p>
               </div>
               <button onClick={() => setActiveView('dashboard')} type="button">
                 View CRM demo
@@ -422,11 +370,8 @@ function App() {
           <div className="dashboard-header">
             <div>
               <p className="eyebrow">Owner dashboard</p>
-              <h1>Client booking CRM</h1>
-              <p>
-                Manage leads, track revenue and see which traffic source brings
-                the most requests.
-              </p>
+              <h1>{templateConfig.dashboardTitle}</h1>
+              <p>{templateConfig.dashboardText}</p>
             </div>
             <button onClick={() => setActiveView('booking')} type="button">
               Open booking page

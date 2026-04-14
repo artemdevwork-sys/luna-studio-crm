@@ -1,73 +1,134 @@
-# Luna Studio CRM
+# BookFlow CRM Template
 
-Portfolio demo for freelance web development: a landing page and lightweight client booking CRM for salons, beauty studios, wellness specialists and small local businesses.
+A booking page and lead dashboard template for small service businesses.
 
-## Why this project exists
+This template can be customized for salons, barbers, tutors, repair shops, fitness trainers, wellness studios and other local service providers that need a simple way to collect booking requests and manage leads.
 
-Small service businesses often lose requests in messages, notebooks or spreadsheets. This demo shows how a landing page can collect booking requests and send them into a CRM dashboard where the owner tracks leads, booking dates, service value, status and traffic source.
+## Live Demo
 
-## Features
+[BookFlow CRM Template](https://artemdevwork-sys.github.io/luna-studio-crm/)
+
+## What It Includes
 
 - Client-facing booking page
+- Lead capture form
+- CRM dashboard for incoming requests
+- Lead status tracking
+- Appointment date tracking
+- Service and budget tracking
+- Traffic source tracking
+- Pipeline and completed revenue stats
+- Search and filters
 - Portfolio case study section
-- Add client leads from a form
-- Store phone, service, appointment date, budget and notes
-- Search by name, phone, service or notes
-- Filter by status
-- Update lead status
-- Track open pipeline value
-- Track completed revenue
-- Track top traffic source
-- Save data in the browser with `localStorage`
-- Responsive layout for desktop and mobile
+- Responsive design
+- Browser storage with `localStorage`
 
-## Tech stack
+## Tech Stack
 
 - React
 - TypeScript
 - Vite
 - CSS
-- Local browser storage
+- GitHub Pages
 
-## Run locally
+## Customize The Template
+
+Most business-specific content lives in:
+
+```text
+src/config.ts
+```
+
+Change this file to adapt the template for a new client or niche.
+
+### Business Content
+
+Edit `templateConfig`:
+
+```ts
+export const templateConfig = {
+  productName: 'BookFlow CRM Template',
+  businessName: 'Luna Studio',
+  navigationLabel: 'booking funnel + CRM',
+  locationLabel: 'Berlin beauty studio',
+  heroTitle: 'Book a glow-up without back-and-forth messages',
+  heroText: 'Choose a service, leave your details...',
+}
+```
+
+### Services And Prices
+
+Edit `services`:
+
+```ts
+export const services = [
+  { name: 'Hair color refresh', price: 120 },
+  { name: 'Brow styling', price: 45 },
+]
+```
+
+### Traffic Sources
+
+Edit `leadSources`:
+
+```ts
+export const leadSources = [
+  'Website',
+  'Instagram',
+  'Google Ads',
+  'TikTok',
+  'Referral',
+]
+```
+
+### Demo Data
+
+Edit `demoLeads` to make the dashboard match a client niche.
+
+## Run Locally
 
 ```bash
 npm.cmd install
 npm.cmd run dev
 ```
 
-## Freelance positioning
+## Build
 
-This can be presented as:
+```bash
+npm.cmd run build
+```
 
-> I build booking pages and lead management dashboards for small service businesses.
+## Freelance Use
 
-Possible client niches:
+This template can be used as a starting point for client projects:
 
-- Beauty salons
-- Barbers
-- Makeup artists
-- Massage studios
-- Tutors
-- Repair services
-- Fitness trainers
+- Change brand name, colors and text
+- Replace services and prices
+- Add the client's real booking fields
+- Connect Telegram or email notifications
+- Replace `localStorage` with Supabase or another database
+- Add authentication for the business owner
 
-## What this demonstrates
+## Product Positioning
 
-- Landing page structure
-- Business problem framing
-- Lead generation form
-- CRM dashboard
-- Traffic source tracking
-- Sales pipeline thinking
-- Business-friendly UI
+Possible product title:
 
-## Next improvements
+```text
+BookFlow CRM Template - Booking Page + Lead Dashboard
+```
+
+Possible short description:
+
+```text
+A customizable React template for small service businesses that need a booking page and simple CRM dashboard.
+```
+
+## Next Improvements
 
 - Client edit mode
 - Export to CSV
 - Telegram notification for new leads
 - UTM tracking from ad campaigns
-- Real database with Supabase
-- Authentication for business owners
+- Supabase database
 - Admin login and protected dashboard
+- More niche presets: repair shop, tutor, fitness coach, clinic
